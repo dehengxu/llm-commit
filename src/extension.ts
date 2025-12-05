@@ -1,4 +1,5 @@
 import * as vscode from "vscode";
+import { getTargetRepository, getRepositoryInputBox } from "./multi-repo-support";
 
 interface OpenAIMessage {
   role: "system" | "user" | "assistant";
@@ -87,24 +88,17 @@ async function getGitAPI() {
   }
 }
 
-async function getStagedDiff(gitAPI: any): Promise<string | null> {
-  if (!gitAPI || gitAPI.repositories.length === 0) {
-    vscode.window.showInformationMessage("No Git repository found.");
-    return null;
-  }
-
-  const repo = gitAPI.repositories[0];
-
-  if (!repo) {
-    vscode.window.showInformationMessage("No Git repository found.");
+async function getStagedDiff(targetRepo: any): Promise<string | null> {
+  if (!targetRepo) {
+    vscode.window.showInformationMessage("No target repository selected.");
     return null;
   }
 
   try {
-    const diff = await repo.diff(true);
+    const diff = await targetRepo.diff(true);
 
     if (!diff || diff.length === 0) {
-      vscode.window.showInformationMessage("No staged changes found.");
+      vscode.window.showInformationMessage("No staged changes found in the selected repository.");
       return null;
     }
     return diff;
@@ -255,7 +249,6 @@ export function activate(context: vscode.ExtensionContext) {
         );
         return;
       }
-      const repo = gitAPI.repositories[0];
 
       await vscode.window.withProgress(
         {
@@ -266,17 +259,26 @@ export function activate(context: vscode.ExtensionContext) {
         async (progress) => {
           progress.report({ increment: 10 });
 
-          const diff = await getStagedDiff(gitAPI);
+          // Get target repository using the new multi-repo support
+          const targetRepo = await getTargetRepository(gitAPI);
+          if (!targetRepo) {
+            return; // User cancelled or no repository selected
+          }
+          progress.report({ increment: 10 });
+
+          const diff = await getStagedDiff(targetRepo);
           if (!diff) {
             return;
           }
           progress.report({ increment: 30 });
 
           const generatedMessage = await generateCommitMessage(diff);
-          progress.report({ increment: 50 });
+          progress.report({ increment: 40 });
 
-          if (generatedMessage && repo.inputBox) {
-            repo.inputBox.value = generatedMessage;
+          // Get the correct input box for the target repository
+          const inputBox = getRepositoryInputBox(gitAPI, targetRepo);
+          if (generatedMessage && inputBox) {
+            inputBox.value = generatedMessage;
             vscode.window.showInformationMessage(
               "LLM commit message generated."
             );
@@ -289,7 +291,7 @@ export function activate(context: vscode.ExtensionContext) {
           }
 
           vscode.window.showWarningMessage(
-            "Could not find Git commit input box."
+            "Could not find Git commit input box for the selected repository."
           );
         }
       );
