@@ -2,14 +2,70 @@ import * as vscode from 'vscode';
 import * as path from 'path';
 
 /**
- * Get the target repository based on the active editor or user selection
- * This function improves multi-root workspace support by:
- * 1. Trying to find the repository for the active editor
- * 2. Falling back to the only repository if there's just one
- * 3. Showing a picker for user selection if multiple repositories exist
+ * Check if a repository has staged changes
+ */
+async function hasStagedChanges(repo: any): Promise<boolean> {
+  try {
+    const diff = await repo.diff(true); // true for staged changes
+    return diff && diff.length > 0;
+  } catch (error) {
+    console.error(`Error checking staged changes for ${repo.rootUri.fsPath}:`, error);
+    return false;
+  }
+}
+
+/**
+ * Get the repository with staged changes
+ * In VS Code, staged changes are only shown for the selected repository in SCM panel
+ */
+export async function getRepositoryWithStagedChanges(gitAPI: any): Promise<any> {
+  const reposWithStagedChanges = [];
+
+  // Check all repositories for staged changes
+  for (const repo of gitAPI.repositories) {
+    if (await hasStagedChanges(repo)) {
+      reposWithStagedChanges.push(repo);
+    }
+  }
+
+  // Return the repository with staged changes if exactly one exists
+  if (reposWithStagedChanges.length === 1) {
+    console.log(`Found repository with staged changes: ${reposWithStagedChanges[0].rootUri.fsPath}`);
+    return reposWithStagedChanges[0];
+  }
+
+  // If multiple repositories have staged changes, return null to indicate ambiguity
+  if (reposWithStagedChanges.length > 1) {
+    console.log(`Multiple repositories have staged changes: ${reposWithStagedChanges.length}`);
+    vscode.window.showWarningMessage(
+      `Multiple repositories have staged changes. Please select a repository from the picker.`,
+      { modal: false }
+    );
+    return null;
+  }
+
+  // No repositories have staged changes
+  console.log('No repositories have staged changes');
+  return null;
+}
+
+/**
+ * Get the target repository based on staged changes, active editor, or user selection
+ * New priority order:
+ * 1. Repository with staged changes (since VS Code only shows staged changes for selected repo)
+ * 2. Repository for the active editor
+ * 3. Single repository if only one exists
+ * 4. Show picker for user selection if multiple repositories exist
  */
 export async function getTargetRepository(gitAPI: any): Promise<any> {
-  // 1. Try to get repository based on active editor
+  // 1. First priority: Check if any repository has staged changes
+  // In VS Code, staged changes are only shown for the selected repository in SCM panel
+  const repoWithStagedChanges = await getRepositoryWithStagedChanges(gitAPI);
+  if (repoWithStagedChanges) {
+    return repoWithStagedChanges;
+  }
+
+  // 2. Second priority: Try to get repository based on active editor
   const activeEditor = vscode.window.activeTextEditor;
   if (activeEditor) {
     const workspaceFolder = vscode.workspace.getWorkspaceFolder(activeEditor.document.uri);

@@ -4,6 +4,10 @@
 
 The "LLM Commit" extension generates Git commit messages using OpenAI-compatible APIs. It helps you create concise, imperative commit messages based on the staged changes in your repository.
 
+### 🌟 New: Smart Repository Detection
+
+For multi-repository workspaces, LLM Commit automatically detects which repository you're currently working on based on your selection in the Source Control panel! No manual selection needed - just click the generate button and it will intelligently use the repository with staged changes.
+
 ## Requirements
 
 - Visual Studio Code version 1.80.0 or higher
@@ -51,10 +55,20 @@ This extension contributes the following settings:
 
 ## Usage
 
+### Basic Usage
+
 1. Stage your changes in Git (using `git add` or the VS Code Source Control panel)
 2. Open the Source Control panel in VS Code
 3. Click the sparkle icon (✨) in the Source Control panel header
 4. The extension will generate a commit message and populate it in the commit message input box
+
+### Multi-Repository Workspaces
+
+1. Select the repository you want to work on in the Source Control panel dropdown
+2. Stage your changes (only the selected repository's staged changes will be visible)
+3. Click the sparkle icon (✨) - LLM Commit will automatically detect and use the selected repository
+
+The smart detection works because VS Code only shows staged changes for the currently selected repository, making it a reliable indicator of which repository you're currently working on.
 
 ## Supported APIs
 
