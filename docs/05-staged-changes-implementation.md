@@ -98,18 +98,18 @@ export async function getTargetRepository(gitAPI: any): Promise<any> {
 
 1. 用户在 SCM 面板中点击仓库 A
 2. 用户在仓库 A 中 git add 文件
-3. 点击 LLM Commit 生成按钮
+3. 点击 XCommit 生成按钮
 4. 系统自动识别仓库 A 有 staged changes，为其生成提交信息
 
 ### 场景 2：切换仓库操作
 
 1. 用户从仓库 A 切换到仓库 B（在 SCM 面板）
 2. 系统自动更新显示，只显示仓库 B 的 staged changes
-3. LLM Commit 自动识别当前操作的仓库 B
+3. XCommit 自动识别当前操作的仓库 B
 
 ### 场景 3：无 staged changes
 
-1. 用户点击 LLM Commit 但没有任何 staged changes
+1. 用户点击 XCommit 但没有任何 staged changes
 2. 系统回退到原有逻辑（基于活动编辑器或选择器）
 
 ## 优势

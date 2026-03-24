@@ -11,7 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 #### Smart Repository Detection (Major Feature)
 
-- **Multi-repository support**: LLM Commit now automatically detects which repository you're currently working on in the Source Control panel
+- **Multi-repository support**: XCommit now automatically detects which repository you're currently working on in the Source Control panel
 - **Intelligent selection**: Uses staged changes as a reliable indicator of the currently selected repository (since VS Code only shows staged changes for the active repository)
 - **Seamless workflow**: No need for manual repository selection or popup dialogs in most cases
 - **Automatic fallback**: Gracefully handles edge cases with smart fallback mechanisms

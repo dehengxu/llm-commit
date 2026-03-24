@@ -52,7 +52,7 @@ git commit -m "Initial commit for project C"
     }
   ],
   "settings": {
-    "llm-commit.provider": "lm-studio"
+    "xcommit.provider": "lm-studio"
   }
 }
 ```

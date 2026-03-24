@@ -1,6 +1,6 @@
 # Change Log
 
-All notable changes to the "llm-commit" extension will be documented in this file.
+All notable changes to the "xcommit" extension will be documented in this file.
 
 Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how to structure this file.
 
@@ -8,7 +8,7 @@ Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how 
 
 ### Added
 
-- Initial release of LLM Commit extension
+- Initial release of XCommit extension
 - Generate Git commit messages using OpenAI-compatible APIs
 - Support for various API providers (OpenAI, LM Studio, Ollama, LocalAI, etc.)
 - Configurable API endpoint, model, and API key

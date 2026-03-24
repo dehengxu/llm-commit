@@ -1,8 +1,8 @@
 # Git 仓库分析报告
 
 ## 项目概况
-- **项目名称**: llm-commit
-- **仓库位置**: /Users/dehengxu/Projects/personal/llm-commit
+- **项目名称**: xcommit
+- **仓库位置**: /Users/dehengxu/Projects/personal/llm-commit (项目已更名为 xcommit)
 - **分析时间**: 2025-12-05
 
 ## 提交历史分析

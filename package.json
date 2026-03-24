@@ -1,13 +1,17 @@
 {
-  "name": "llm-commit",
-  "displayName": "LLM Commit",
-  "publisher": "evertjunior",
+  "name": "xcommit",
+  "displayName": "XCommit",
+  "publisher": "DehengXu",
+  "author": {
+    "name": "DehengXu",
+    "email": "dehengxu@outlook.com"
+  },
   "icon": "images/icon.png",
   "description": "Generate Git commit messages using OpenAI-compatible APIs.",
   "version": "0.1.0",
   "repository": {
     "type": "git",
-    "url": "https://github.com/evertjr/llm-commit.git"
+    "url": "https://github.com/DehengXu/xcommit.git"
   },
   "license": "MIT",
   "engines": {
@@ -17,30 +21,27 @@
     "SCM Providers"
   ],
   "main": "./dist/extension.js",
-  "activationEvents": [
-    "onCommand:llm-commit.generate"
-  ],
   "contributes": {
     "commands": [
       {
-        "command": "llm-commit.generate",
-        "title": "LLM Commit: Generate Message",
+        "command": "xcommit.generate",
+        "title": "XCommit: Generate Message",
         "icon": "$(sparkle)"
       }
     ],
     "menus": {
       "scm/title": [
         {
-          "command": "llm-commit.generate",
+          "command": "xcommit.generate",
           "when": "scmProvider == git",
           "group": "navigation"
         }
       ]
     },
     "configuration": {
-      "title": "LLM Commit",
+      "title": "XCommit",
       "properties": {
-        "llm-commit.provider": {
+        "xcommit.provider": {
           "type": "string",
           "enum": [
             "custom",
@@ -54,33 +55,38 @@
             "Ollama with OpenAI compatibility (http://127.0.0.1:11434/v1/chat/completions)",
             "OpenAI API (https://api.openai.com/v1/chat/completions)"
           ],
-          "default": "lm-studio",
+          "default": "custom",
           "description": "Select a provider preset or use custom configuration."
         },
-        "llm-commit.apiUrl": {
+        "xcommit.apiUrl": {
           "type": "string",
           "default": "http://localhost:1234/v1/chat/completions",
           "description": "URL of the OpenAI-compatible API endpoint."
         },
-        "llm-commit.apiKey": {
+        "xcommit.apiKey": {
           "type": "string",
           "default": "",
           "description": "API key for the OpenAI-compatible API (if required)."
         },
-        "llm-commit.model": {
+        "xcommit.model": {
           "type": "string",
           "default": "qwen2.5-coder-7b-instruct",
           "description": "Model to use for generation."
         },
-        "llm-commit.prompt": {
+        "xcommit.prompt": {
           "type": "string",
           "default": "Generate a concise, imperative git commit message written in the present tense for the following code changes:\n\n```diff\n{diff}\n```\n\nCommit message:",
           "description": "Prompt template for the LLM. Use '{diff}' as placeholder for the git diff."
         },
-        "llm-commit.maxDiffLength": {
+        "xcommit.maxDiffLength": {
           "type": "number",
           "default": 4000,
           "description": "Maximum length of the git diff (in characters) to send to the LLM. Prevents overly long requests."
+        },
+        "xcommit.maxTokens": {
+          "type": "number",
+          "default": 500,
+          "description": "Maximum tokens for the LLM response. Increase for reasoning models (MiniMax, DeepSeek)."
         }
       }
     }

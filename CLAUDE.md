@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-This is a VS Code extension called "LLM Commit" that generates Git commit messages using OpenAI-compatible APIs. The extension integrates with VS Code's Source Control panel and provides a button to automatically generate commit messages based on staged changes.
+This is a VS Code extension called "XCommit" that generates Git commit messages using OpenAI-compatible APIs. The extension integrates with VS Code's Source Control panel and provides a button to automatically generate commit messages based on staged changes.
 
 ## Development Commands
 
@@ -44,7 +44,7 @@ This is a VS Code extension called "LLM Commit" that generates Git commit messag
 
 ### VS Code Integration
 - Uses VS Code's Git API through `vscode.git` extension
-- Adds command `llm-commit.generate` to SCM/title menu
+- Adds command `xcommit.generate` to SCM/title menu
 - Integrates with Source Control panel via progress indicator
 - Stores generated commit message in repository's input box
 

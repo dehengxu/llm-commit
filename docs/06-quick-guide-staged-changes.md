@@ -1,8 +1,8 @@
-# LLM Commit - 基于 Staged Changes 的智能仓库选择
+# XCommit - 基于 Staged Changes 的智能仓库选择
 
 ## 新功能简介
 
-LLM Commit 现在支持智能检测您在 SCM 面板中当前操作的仓库！无需手动选择，自动为您生成正确的提交信息。
+XCommit 现在支持智能检测您在 SCM 面板中当前操作的仓库！无需手动选择，自动为您生成正确的提交信息。
 
 ## 使用方法
 
@@ -10,18 +10,18 @@ LLM Commit 现在支持智能检测您在 SCM 面板中当前操作的仓库！�
 
 1. 在 SCM 面板中查看您的仓库
 2. 添加文件到暂存区（`git add`）
-3. 点击 LLM Commit 生成按钮
-4. 自动生成提交信息 ✨
+3. 点击 XCommit 生成按钮
+4. 自动生成提交信息
 
 ### 多仓库操作
 
 1. **选择仓库**：在 SCM 面板下拉菜单中切换到您要操作的仓库
 2. **添加文件**：`git add` 您的更改（此时 staged changes 只显示选中仓库的）
-3. **生成信息**：点击 LLM Commit 按钮，自动识别并生成 ✨
+3. **生成信息**：点击 XCommit 按钮，自动识别并生成
 
 ## 工作原理
 
-VS Code 只显示**当前选中仓库**的 staged changes。LLM Commit 利用这一特性：
+VS Code 只显示**当前选中仓库**的 staged changes。XCommit 利用这一特性：
 
 - 检测哪个仓库有 staged changes → 确定当前操作的仓库
 - 自动选择该仓库 → 生成对应的提交信息
@@ -42,7 +42,7 @@ VS Code 只显示**当前选中仓库**的 staged changes。LLM Commit 利用这
 │ └─ No staged changes                │
 └─────────────────────────────────────┘
 
-→ LLM Commit 自动检测到 my-project-frontend 有 staged changes
+→ XCommit 自动检测到 my-project-frontend 有 staged changes
 → 为 my-project-frontend 生成提交信息
 ```
 

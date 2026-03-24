@@ -1,12 +1,12 @@
-# llm-commit
+# XCommit
 
 ## Features
 
-The "LLM Commit" extension generates Git commit messages using OpenAI-compatible APIs. It helps you create concise, imperative commit messages based on the staged changes in your repository.
+The "XCommit" extension generates Git commit messages using OpenAI-compatible APIs. It helps you create concise, imperative commit messages based on the staged changes in your repository.
 
-### 🌟 New: Smart Repository Detection
+### New: Smart Repository Detection
 
-For multi-repository workspaces, LLM Commit automatically detects which repository you're currently working on based on your selection in the Source Control panel! No manual selection needed - just click the generate button and it will intelligently use the repository with staged changes.
+For multi-repository workspaces, XCommit automatically detects which repository you're currently working on based on your selection in the Source Control panel! No manual selection needed - just click the generate button and it will intelligently use the repository with staged changes.
 
 ## Requirements
 
@@ -16,7 +16,7 @@ For multi-repository workspaces, LLM Commit automatically detects which reposito
 ### Installation
 
 1. Install Visual Studio Code
-2. Install the "LLM Commit" extension from the VS Code marketplace.
+2. Install the "XCommit" extension from the VS Code marketplace.
 3. Configure your provider in the extension settings (LM Studio is the default).
 
 ## Quick Setup
@@ -36,7 +36,7 @@ This extension contributes the following settings:
 
 ### Provider Presets
 
-- `llm-commit.provider`: Select a provider preset for quick setup:
+- `xcommit.provider`: Select a provider preset for quick setup:
   - **LM Studio** (default): `http://127.0.0.1:1234/v1/chat/completions`
   - **Ollama**: `http://127.0.0.1:11434/v1/chat/completions`
   - **OpenAI**: `https://api.openai.com/v1/chat/completions`
@@ -44,14 +44,14 @@ This extension contributes the following settings:
 
 ### Manual Configuration (when provider is set to "custom")
 
-- `llm-commit.apiUrl`: URL of the OpenAI-compatible API endpoint.
-- `llm-commit.apiKey`: API key for the OpenAI-compatible API (required for OpenAI, optional for local services).
-- `llm-commit.model`: Model to use for generation.
+- `xcommit.apiUrl`: URL of the OpenAI-compatible API endpoint.
+- `xcommit.apiKey`: API key for the OpenAI-compatible API (required for OpenAI, optional for local services).
+- `xcommit.model`: Model to use for generation.
 
 ### General Settings
 
-- `llm-commit.prompt`: Prompt template for the LLM. Use '{diff}' as placeholder for the git diff.
-- `llm-commit.maxDiffLength`: Maximum length of the git diff (in characters) to send to the LLM. Prevents overly long requests.
+- `xcommit.prompt`: Prompt template for the LLM. Use '{diff}' as placeholder for the git diff.
+- `xcommit.maxDiffLength`: Maximum length of the git diff (in characters) to send to the LLM. Prevents overly long requests.
 
 ## Usage
 
@@ -66,7 +66,7 @@ This extension contributes the following settings:
 
 1. Select the repository you want to work on in the Source Control panel dropdown
 2. Stage your changes (only the selected repository's staged changes will be visible)
-3. Click the sparkle icon (✨) - LLM Commit will automatically detect and use the selected repository
+3. Click the sparkle icon - XCommit will automatically detect and use the selected repository
 
 The smart detection works because VS Code only shows staged changes for the currently selected repository, making it a reliable indicator of which repository you're currently working on.
 

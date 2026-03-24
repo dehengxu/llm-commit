@@ -29,14 +29,14 @@ VS Code 的 SCM 面板在渲染时，每个仓库的标题栏按钮都会带上�
 "menus": {
   "scm/title": [
     {
-      "command": "llm-commit.generate",
+      "command": "xcommit.generate",
       "when": "scmProvider == git",
       "group": "navigation"
     }
   ],
   "scm/resourceGroup/context": [
     {
-      "command": "llm-commit.generate",
+      "command": "xcommit.generate",
       "when": "scmProvider == git",
       "group": "1_modification"
     }
@@ -51,8 +51,8 @@ VS Code 的 SCM 面板在渲染时，每个仓库的标题栏按钮都会带上�
 ```json
 "commands": [
   {
-    "command": "llm-commit.generate",
-    "title": "LLM Commit: Generate Message",
+    "command": "xcommit.generate",
+    "title": "XCommit: Generate Message",
     "icon": "$(sparkle)",
     "enablement": "scmProvider == git"
   }
@@ -65,7 +65,7 @@ VS Code 的 SCM 面板在渲染时，每个仓库的标题栏按钮都会带上�
 
 ```typescript
 vscode.commands.registerCommand(
-  "llm-commit.generate",
+  "xcommit.generate",
   async (scmResource: vscode.SourceControlResourceGroup | undefined) => {
     // 从参数或上下文获取仓库信息
     const targetRepo = await getTargetRepositoryFromSCM(scmResource);
@@ -164,10 +164,10 @@ async function getTargetRepositoryFromLastActive(gitAPI: any): Promise<any> {
 
 ```typescript
 // 注册命令时添加参数支持
-vscode.commands.executeCommand('setContext', 'llm-commit.scmResource', resource);
+vscode.commands.executeCommand('setContext', 'xcommit.scmResource', resource);
 
 // 在命令中获取上下文
-const scmResource = await vscode.commands.executeCommand('getContext', 'llm-commit.scmResource');
+const scmResource = await vscode.commands.executeCommand('getContext', 'xcommit.scmResource');
 ```
 
 #### 方案 C：多按钮方案
@@ -177,7 +177,7 @@ const scmResource = await vscode.commands.executeCommand('getContext', 'llm-comm
 ```typescript
 // 为每个仓库注册独立命令
 gitAPI.repositories.forEach((repo, index) => {
-  const commandId = `llm-commit.generate.repo${index}`;
+  const commandId = `xcommit.generate.repo${index}`;
 
   vscode.commands.registerCommand(commandId, async () => {
     await generateCommitMessageForRepository(repo);

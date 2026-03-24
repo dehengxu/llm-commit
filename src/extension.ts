@@ -21,7 +21,7 @@ interface ProviderConfig {
 }
 
 function getProviderConfig(provider: string): ProviderConfig {
-  const config = vscode.workspace.getConfiguration("llm-commit");
+  const config = vscode.workspace.getConfiguration("xcommit");
   const userModel = config.get<string>("model");
 
   let apiUrl: string;
@@ -114,15 +114,18 @@ async function getStagedDiff(targetRepo: any): Promise<string | null> {
 }
 
 async function generateCommitMessage(diff: string): Promise<string | null> {
-  const config = vscode.workspace.getConfiguration("llm-commit");
-  const provider = config.get<string>("provider") || "lm-studio";
+  const config = vscode.workspace.getConfiguration("xcommit");
+  const provider = config.get<string>("provider") || "custom";
   const providerConfig = getProviderConfig(provider);
   const promptTemplate = config.get<string>("prompt");
   const maxDiffLength = config.get<number>("maxDiffLength", 4000);
+  const maxTokens = config.get<number>("maxTokens", 500);
+
+  console.log("[XCommit] Config:", { provider, maxDiffLength, maxTokens, model: providerConfig.model });
 
   if (!providerConfig.apiUrl || !providerConfig.model || !promptTemplate) {
     vscode.window.showErrorMessage(
-      "LLM Commit configuration is missing (API URL, Model, or Prompt). Please check settings."
+      "XCommit configuration is missing (API URL, Model, or Prompt). Please check settings."
     );
     return null;
   }
@@ -155,10 +158,12 @@ async function generateCommitMessage(diff: string): Promise<string | null> {
       body: JSON.stringify({
         model: providerConfig.model,
         messages,
-        max_tokens: 150,
+        max_tokens: maxTokens,
         temperature: 0.7,
       }),
     });
+
+    console.log("[XCommit] API request sent with max_tokens:", maxTokens);
 
     if (!response.ok) {
       const errorText = await response.text();
@@ -196,6 +201,12 @@ async function generateCommitMessage(diff: string): Promise<string | null> {
     }
 
     let generatedMessage = data.choices[0].message.content.trim();
+    console.log("[XCommit] Raw response length:", generatedMessage.length);
+    console.log("[XCommit] Raw response preview:", generatedMessage.substring(0, 200));
+
+    // Remove LLM thinking tags (MiniMax, DeepSeek, etc.)
+    generatedMessage = generatedMessage.replace(/<think[\s\S]*?<\/think>/g, "").trim();
+    console.log("[XCommit] After removing think tags, length:", generatedMessage.length);
 
     if (
       (generatedMessage.startsWith('"') && generatedMessage.endsWith('"')) ||
@@ -236,7 +247,7 @@ async function generateCommitMessage(diff: string): Promise<string | null> {
 
 export function activate(context: vscode.ExtensionContext) {
   const disposable = vscode.commands.registerCommand(
-    "llm-commit.generate",
+    "xcommit.generate",
     async () => {
       const gitAPI = await getGitAPI();
       if (!gitAPI) {
@@ -280,7 +291,7 @@ export function activate(context: vscode.ExtensionContext) {
           if (generatedMessage && inputBox) {
             inputBox.value = generatedMessage;
             vscode.window.showInformationMessage(
-              "LLM commit message generated."
+              "XCommit message generated."
             );
             progress.report({ increment: 10 });
             return;
